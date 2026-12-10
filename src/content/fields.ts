@@ -47,8 +47,24 @@ export const list = (key: string, label: string, fields: Field[], extra: { hint?
 });
 export const group = (key: string, label: string, fields: Field[], hint?: string): Field => ({ type: 'group', key, label, fields, hint });
 
-/** Photos may only come from the media library (uploads) or the bundled images */
-export const isSafeImage = (v: string) => /^\/(uploads|images)\/[A-Za-z0-9._/-]+$/.test(v) && !v.includes('..');
+/**
+ * Where uploaded photos live: the public address of the storage bucket (S3_PUBLIC_URL), set once by
+ * the API at startup. Empty = absolute photo addresses are refused.
+ */
+let uploadBase = '';
+export function setUploadBase(url: string) {
+  uploadBase = url.replace(/\/+$/, '');
+}
+export const getUploadBase = () => uploadBase;
+
+/**
+ * Photos may only come from the media library: the photos bundled with the website (/images/...)
+ * or uploads in the storage bucket (`${S3_PUBLIC_URL}/uploads/...`).
+ */
+export const isSafeImage = (v: string) =>
+  ((/^\/images\/[A-Za-z0-9._/-]+$/.test(v) ||
+    (!!uploadBase && v.startsWith(`${uploadBase}/`) && /^[A-Za-z0-9._/-]+$/.test(v.slice(uploadBase.length + 1)))) &&
+    !v.includes('..'));
 
 /**
  * Links an editor can choose:

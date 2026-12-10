@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BLOCKS, blockFields } from '@/content/blocks';
 import { defaults } from '@/content/defaults';
-import { clean, isSafeImage, isSafeLink, text, image, link, list, toggle } from '@/content/fields';
+import { clean, isSafeImage, isSafeLink, setUploadBase, text, image, link, list, toggle } from '@/content/fields';
 import { SECTIONS } from '@/content/sections';
 import { isSectionOn } from '@/content/visibility';
 
@@ -14,10 +14,15 @@ describe('what editors may save', () => {
   });
 
   it('allows only photos from the media library', () => {
-    expect(isSafeImage('/uploads/a-1.jpg')).toBe(true);
+    // same rules as the API's copy: bundled /images/... or uploads in the storage bucket
+    setUploadBase('https://s3.example.com/furtu-media/');
+    expect(isSafeImage('https://s3.example.com/furtu-media/uploads/a-1.jpg')).toBe(true);
     expect(isSafeImage('/images/p/coffee.jpg')).toBe(true);
-    expect(isSafeImage('/uploads/../.env')).toBe(false);
+    expect(isSafeImage('/uploads/a-1.jpg')).toBe(false);
+    expect(isSafeImage('https://s3.example.com/furtu-media/uploads/../x.jpg')).toBe(false);
+    expect(isSafeImage('/images/../.env')).toBe(false);
     expect(isSafeImage('https://evil.com/x.jpg')).toBe(false);
+    setUploadBase('');
   });
 
   it('cleans untrusted input field by field', () => {
