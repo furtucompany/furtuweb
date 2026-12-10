@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { PAGES, pageName, type PageKey } from '@/content/pages';
 import { isSectionOn } from '@/content/visibility';
 import { getContent, getSiteContent, type Site } from '@/lib/data';
-import { siteUrl } from '@/lib/utils';
+import { siteUrl, jsonLd } from '@/lib/utils';
 import PageTransition from './PageTransition';
 import Sections from './Sections';
 
@@ -65,7 +65,7 @@ export default async function SectionPage({ page }: { page: PageKey }) {
   return (
     <PageTransition>
       <main className="page" id="top">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
         <Sections keys={def.sections} mode="page" main={page} />
       </main>
     </PageTransition>

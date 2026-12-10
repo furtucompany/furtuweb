@@ -4,7 +4,8 @@ const dev = process.env.NODE_ENV !== 'production';
 
 // The Furtu API (forms and error reports go there straight from the browser) and the object
 // storage host that serves photos uploaded in the admin. Both are inlined at build time.
-const api = new URL(process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4100');
+// Production fallback = the live API (AletCloud does not pass app variables to the build).
+const api = new URL(process.env.NEXT_PUBLIC_API_URL || (dev ? 'http://localhost:4100' : 'https://api.furtu.org'));
 // Only the host is matched (any bucket path on it), as on LENS: a bucket name that didn't match
 // the setting exactly made every uploaded image fail there.
 const media = new URL(process.env.NEXT_PUBLIC_MEDIA_URL || 'https://s3.aletcloud.com');
@@ -72,6 +73,17 @@ const nextConfig: NextConfig = {
         // photos that ship with the site
         source: '/images/:path*',
         headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }],
+      },
+    ];
+  },
+  async redirects() {
+    // www.furtu.org → furtu.org, so there is one address (the API only allows requests from furtu.org)
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.furtu.org' }],
+        destination: 'https://furtu.org/:path*',
+        permanent: true,
       },
     ];
   },

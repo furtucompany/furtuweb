@@ -23,8 +23,8 @@ WORKDIR /app
 # redeploy) when an address changes, e.g. for a custom domain.
 # NEXT_PUBLIC_MEDIA_URL: the host of the bucket's public URL (AletCloud object storage).
 # Check it against the bucket's real public URL once the bucket exists.
-ARG NEXT_PUBLIC_SITE_URL=https://furtuweb.app.aletcloud.com
-ARG NEXT_PUBLIC_API_URL=https://furtu-api.app.aletcloud.com
+ARG NEXT_PUBLIC_SITE_URL=https://furtu.org
+ARG NEXT_PUBLIC_API_URL=https://api.furtu.org
 ARG NEXT_PUBLIC_MEDIA_URL=https://s3.aletcloud.com
 ENV NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL} \
     NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL} \

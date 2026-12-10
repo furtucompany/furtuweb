@@ -1,3 +1,4 @@
+import { DEFAULT_SITE_URL } from './env';
 export function slugify(s: string) {
   return s
     .toLowerCase()
@@ -10,7 +11,7 @@ export function slugify(s: string) {
 }
 
 export function siteUrl(p = '') {
-  return `${(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '')}${p}`;
+  return `${(process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, '')}${p}`;
 }
 
 export function waLink(number: string) {
@@ -19,4 +20,9 @@ export function waLink(number: string) {
 
 export function telLink(phone: string) {
   return `tel:${phone.replace(/[^\d+]/g, '')}`;
+}
+
+/** JSON for an inline <script type="application/ld+json">: escapes "<" so text saved in the admin can't close the tag. */
+export function jsonLd(data: unknown) {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
 }

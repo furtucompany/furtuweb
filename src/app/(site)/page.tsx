@@ -3,7 +3,7 @@ import PageTransition from '@/components/site/PageTransition';
 import Sections from '@/components/site/Sections';
 import SmartLink from '@/components/site/SmartLink';
 import { getSettings, getSiteContent, hiddenAnchors } from '@/lib/data';
-import { siteUrl } from '@/lib/utils';
+import { siteUrl, jsonLd } from '@/lib/utils';
 
 export const metadata = { alternates: { canonical: '/' }, openGraph: { url: '/' } };
 
@@ -38,7 +38,7 @@ export default async function HomePage() {
   return (
     <PageTransition>
       <main id="top">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
         <Hero content={c.hero} hidden={hidden} />
 
         {c.announcement.visible && c.announcement.text && (

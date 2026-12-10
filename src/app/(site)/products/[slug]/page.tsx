@@ -7,7 +7,7 @@ import QuoteForm from '@/components/site/QuoteForm';
 import { PAGES, pageName } from '@/content/pages';
 import { enquiryUseFor } from '@/content/links';
 import { getProduct, getProducts, getSiteContent } from '@/lib/data';
-import { siteUrl } from '@/lib/utils';
+import { siteUrl, jsonLd } from '@/lib/utils';
 
 export async function generateStaticParams() {
   const products = await getProducts();
@@ -77,7 +77,7 @@ async function ProductContent({ slug }: { slug: string }) {
     '@type': 'Product',
     name: p.name,
     description: p.summary,
-    image: p.image ? siteUrl(p.image) : undefined,
+    image: p.image ? (/^https?:\/\//.test(p.image) ? p.image : siteUrl(p.image)) : undefined,
     category: p.category,
     brand: { '@type': 'Organization', name: site.general.brand },
     additionalProperty: p.specs.map((s) => ({ '@type': 'PropertyValue', name: s.label, value: s.value })),
@@ -86,7 +86,7 @@ async function ProductContent({ slug }: { slug: string }) {
   return (
     <PageTransition>
     <main className="pdp">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([ld, trail]) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd([ld, trail]) }} />
       <div className="wrap">
         <nav className="crumbs" aria-label="Breadcrumb">
           {crumbs.map((c, i) => (

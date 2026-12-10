@@ -104,10 +104,10 @@ docker build -t furtuweb .
 docker run -p 3000:3000 -e REVALIDATE_SECRET=... furtuweb
 ```
 
-**AletCloud app hosting:** create a web service named `furtuweb` from this repo. AletCloud builds the Dockerfile but does not pass app variables as build arguments, so the public addresses are defaults in the `Dockerfile` (`https://furtuweb.app.aletcloud.com`, `https://furtu-api.app.aletcloud.com`, and `https://s3.aletcloud.com` for photos). Change them there and redeploy if an address differs, for example after adding a custom domain. Set these app variables:
+**AletCloud app hosting:** create a web service named `furtuweb` from this repo. AletCloud builds the Dockerfile but does not pass app variables as build arguments, so production builds fall back to the live addresses built into the code and the `Dockerfile` (`https://furtu.org`, `https://api.furtu.org`, and `https://s3.aletcloud.com` for photos). Change them there and redeploy if an address changes. Set these app variables:
 
 ```
-API_URL=https://furtu-api.app.aletcloud.com
+API_URL=https://api.furtu.org
 REVALIDATE_SECRET=<same value as the API>
 ```
 
