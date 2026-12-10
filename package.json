@@ -1,0 +1,40 @@
+{
+  "name": "furtuweb",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3100",
+    "build": "next build",
+    "start": "PORT=${PORT:-3100} next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "content:check": "tsx scripts/check-content.ts",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "mock-api": "tsx tests/mock-api/server.ts",
+    "check": "npm run typecheck && npm run lint && npm run content:check && npm test"
+  },
+  "dependencies": {
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.187.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^4.1.12"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

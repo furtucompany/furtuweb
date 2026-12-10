@@ -1,0 +1,15 @@
+.git
+.github
+.next
+node_modules
+coverage
+test-results
+playwright-report
+docs
+tests
+*.log
+*.tsbuildinfo
+.env*
+!.env.example
+Dockerfile
+.dockerignore
