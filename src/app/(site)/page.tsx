@@ -3,7 +3,7 @@ import Hero from '@/components/site/Hero';
 import PageTransition from '@/components/site/PageTransition';
 import Sections from '@/components/site/Sections';
 import SmartLink from '@/components/site/SmartLink';
-import { getSettings, getSiteContent, hiddenAnchors } from '@/lib/data';
+import { getProducts, getSettings, getSiteContent, hiddenAnchors } from '@/lib/data';
 import { siteUrl, jsonLd } from '@/lib/utils';
 
 // openGraph is replaced as a whole by a page's own, so the home page repeats the site-wide values with its url
@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // The home page: the opening screen, the announcement, then every section in the order
 // set in the admin (Website content). Each section links on to its own page.
 export default async function HomePage() {
-  const [settings, c] = await Promise.all([getSettings(), getSiteContent()]);
+  const [settings, c, products] = await Promise.all([getSettings(), getSiteContent(), getProducts()]);
   const hidden = hiddenAnchors(c);
   const ld = [
     {
@@ -46,6 +46,14 @@ export default async function HomePage() {
           : undefined,
       address: { '@type': 'PostalAddress', streetAddress: settings.address, addressCountry: 'ET' },
       sameAs: [settings.linkedin, settings.facebook, settings.telegram].filter(Boolean),
+      foundingDate: '2017',
+      areaServed: 'Worldwide',
+      knowsAbout: ['Ethiopian green coffee', 'Arabica coffee export', 'Limu coffee', 'Jimma coffee', 'Nekemte coffee', 'Coffee export from Ethiopia', 'Palm oil import', 'Sunflower oil import', 'Sugar import'],
+      makesOffer: products.map((p) => ({
+        '@type': 'Offer',
+        businessFunction: 'http://purl.org/goodrelations/v1#Sell',
+        itemOffered: { '@type': 'Product', name: p.name, category: p.category, url: siteUrl(`/products/${p.slug}`) },
+      })),
     },
     {
       '@context': 'https://schema.org',
