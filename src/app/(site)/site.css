@@ -115,6 +115,9 @@ h2 { font-size: clamp(40px, 5.6vw, 84px); line-height: .92; }
 }
 .nav__inner { max-width: var(--wrap); height: 100%; margin: 0 auto; padding: 0 var(--gutter); display: flex; align-items: center; gap: 32px; }
 .brand { font-size: 21px; font-weight: 700; letter-spacing: -0.03em; display: flex; align-items: center; }
+/* the nav and footer show the logo in its true brand colours, straight on the dark page with no tile:
+   green and brown bean, green wordmark (owner, 11 Dec) */
+.nav .brand, .footer__logo, .footer__giant { color: #0c4a27; --logo-left: #0c4a27; --logo-right: #7b4a2a; }
 /* the logo: wordmark and the bean's plain half in the text colour (white over the hero photo, cream once the bar is solid),
    the F-cut half in the dark-background brown (see --logo-left / --logo-right) */
 .logo { display: block; height: 28px; width: auto; flex: none; }
@@ -545,7 +548,7 @@ h2 { font-size: clamp(40px, 5.6vw, 84px); line-height: .92; }
   background: var(--f-bg) var(--topo) center / 1200px auto; color: var(--f-muted); font-size: 13px; padding: clamp(64px, 8vw, 104px) 0 0; overflow: hidden;
 }
 .footer a { transition: color .2s; }
-.footer__logo { color: var(--f-text); margin-bottom: 40px; }
+.footer__logo { margin-bottom: 40px; }
 .footer__logo .logo { height: 30px; }
 .footer__lead { padding-bottom: clamp(48px, 6vw, 72px); border-bottom: 1px solid var(--f-hair); }
 .footer__statement { color: var(--f-text); font-size: clamp(44px, 6.4vw, 96px); line-height: .92; }
@@ -577,7 +580,7 @@ h2 { font-size: clamp(40px, 5.6vw, 84px); line-height: .92; }
 .footer__base-end { display: flex; gap: 24px; align-items: center; }
 .footer__top-link::after { content: " \2191"; }
 /* the logo, as wide as the page: rises into place as it scrolls into view */
-.footer__giant { padding-top: clamp(24px, 4vw, 48px); padding-bottom: clamp(28px, 4vw, 56px); color: var(--f-text); }
+.footer__giant { padding-top: clamp(24px, 4vw, 48px); padding-bottom: clamp(28px, 4vw, 56px); }
 .footer__giant .logo { width: 100%; height: auto; }
 .footer__giant .logo--image { max-width: none; }
 @supports (animation-timeline: view()) {
