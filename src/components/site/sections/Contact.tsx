@@ -1,6 +1,6 @@
 import QuoteForm from '../QuoteForm';
 import { Display } from '../SmartLink';
-import { telLink } from '@/lib/utils';
+import { phoneList, telLink, waDisplay, waLink } from '@/lib/utils';
 import { Crumbs, type SectionProps } from './shared';
 
 export default function Contact({ c, settings, ctx }: SectionProps) {
@@ -27,10 +27,27 @@ export default function Contact({ c, settings, ctx }: SectionProps) {
                 <a href={`mailto:${settings.email}`}>{settings.email}</a>
               </li>
             )}
-            {settings.phone && (
+            {phoneList(settings.phone).length > 0 && (
               <li>
                 <span>{c.contact.phoneLabel}</span>
-                <a href={telLink(settings.phone)}>{settings.phone}</a>
+                <div className="details__many">
+                  {phoneList(settings.phone).map((p) => (
+                    <a key={p} href={telLink(p)}>
+                      {p}
+                    </a>
+                  ))}
+                </div>
+              </li>
+            )}
+            {settings.whatsapp && (
+              <li>
+                <span>WhatsApp</span>
+                <div className="details__many">
+                  <a href={waLink(settings.whatsapp)} target="_blank" rel="noopener">
+                    {c.contact.whatsappLabel}
+                  </a>
+                  <small>{waDisplay(settings.whatsapp)}</small>
+                </div>
               </li>
             )}
             {settings.address && (

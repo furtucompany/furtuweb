@@ -4,7 +4,7 @@ import PageTransition from '@/components/site/PageTransition';
 import Sections from '@/components/site/Sections';
 import SmartLink from '@/components/site/SmartLink';
 import { getProducts, getSettings, getSiteContent, hiddenAnchors } from '@/lib/data';
-import { siteUrl, jsonLd } from '@/lib/utils';
+import { siteUrl, jsonLd, phoneList } from '@/lib/utils';
 
 // openGraph is replaced as a whole by a page's own, so the home page repeats the site-wide values with its url
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,10 +39,10 @@ export default async function HomePage() {
       // search engines need a raster logo of at least 112 px
       logo: siteUrl('/brand/furtu-icon-512.png'),
       email: settings.email || undefined,
-      telephone: settings.phone || undefined,
+      telephone: phoneList(settings.phone)[0],
       contactPoint:
-        settings.email || settings.phone
-          ? { '@type': 'ContactPoint', contactType: 'sales', email: settings.email || undefined, telephone: settings.phone || undefined, availableLanguage: ['English'] }
+        settings.email || phoneList(settings.phone).length
+          ? { '@type': 'ContactPoint', contactType: 'sales', email: settings.email || undefined, telephone: phoneList(settings.phone)[0], availableLanguage: ['English'] }
           : undefined,
       address: { '@type': 'PostalAddress', streetAddress: settings.address, addressCountry: 'ET' },
       sameAs: [settings.linkedin, settings.facebook, settings.telegram].filter(Boolean),

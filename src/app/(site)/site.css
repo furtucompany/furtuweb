@@ -517,6 +517,8 @@ h2 { font-size: clamp(40px, 5.6vw, 84px); line-height: .92; }
 .details li:last-child { border-bottom: 1px solid var(--hair); }
 .details span { color: var(--muted); padding-top: 4px; }
 .details a:hover { color: var(--accent); }
+.details__many { display: flex; flex-direction: column; gap: 4px; }
+.details__many small { font-size: 14px; color: var(--muted); }
 
 .form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; background: var(--card); border-radius: 6px; padding: clamp(24px, 3.5vw, 40px); }
 .f { display: flex; flex-direction: column; gap: 6px; }
@@ -555,6 +557,8 @@ h2 { font-size: clamp(40px, 5.6vw, 84px); line-height: .92; }
 .footer__statement span { display: block; color: var(--brown-hi); }
 .footer__reach { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 26px 32px; }
 .footer__reach span { display: block; margin-bottom: 6px; }
+.footer__reach a { display: block; width: fit-content; }
+.footer__reach a + a { margin-top: 4px; }
 .footer__reach a, .footer__reach p { color: var(--f-text); font-size: 17px; letter-spacing: -0.016em; overflow-wrap: anywhere; }
 .footer__reach a:hover { color: var(--green-hi); }
 .footer__reach small { font-size: 13px; color: var(--f-muted); letter-spacing: 0; }

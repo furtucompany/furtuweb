@@ -22,6 +22,27 @@ export function telLink(phone: string) {
   return `tel:${phone.replace(/[^\d+]/g, '')}`;
 }
 
+/** The phone setting can hold several numbers, separated by commas, semicolons, "/", "|", "·" or new lines */
+export function phoneList(phone: string): string[] {
+  const seen = new Set<string>();
+  return phone
+    .split(/[,;/|·\n]/)
+    .map((p) => p.trim())
+    .filter((p) => {
+      const digits = p.replace(/\D/g, '');
+      if (!digits || seen.has(digits)) return false; // the same number typed twice is shown once
+      seen.add(digits);
+      return true;
+    });
+}
+
+/** WhatsApp is stored as digits only (e.g. 251989999328); shown as +251 98 999 9328 */
+export function waDisplay(number: string) {
+  const d = number.replace(/\D/g, '');
+  const et = /^251(\d{2})(\d{3})(\d{4})$/.exec(d);
+  return et ? `+251 ${et[1]} ${et[2]} ${et[3]}` : `+${d}`;
+}
+
 /** JSON for an inline <script type="application/ld+json">: escapes "<" so text saved in the admin can't close the tag. */
 export function jsonLd(data: unknown) {
   return JSON.stringify(data).replace(/</g, '\\u003c');

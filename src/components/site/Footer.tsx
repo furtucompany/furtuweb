@@ -1,6 +1,8 @@
 import type { SiteContent } from '@/content/defaults';
 import type { SiteSettings } from '@/lib/data';
-import { waLink } from '@/lib/utils';
+import { phoneList, telLink, waLink } from '@/lib/utils';
+
+type Reach = { label: string; links: { value: string; href: string }[]; external?: boolean };
 import Logo from '../Logo';
 import { FacebookIcon, LinkedInIcon, TelegramIcon, WhatsAppIcon } from './icons';
 import LocalTime from './LocalTime';
@@ -19,12 +21,13 @@ export default function Footer({ content, settings, year, hidden }: { content: S
   ].filter((s) => s.href);
   // the statement: first line in white, the rest in grey
   const [first, ...rest] = footer.tagline.split('\n').filter(Boolean);
-  const reach = footer.showContact
+  const phones = phoneList(settings.phone);
+  const reach: Reach[] = footer.showContact
     ? [
-        settings.email && { label: 'Email', value: settings.email, href: `mailto:${settings.email}` },
-        settings.phone && { label: 'Phone', value: settings.phone, href: `tel:${settings.phone.replace(/[^\d+]/g, '')}` },
-        settings.whatsapp && { label: 'WhatsApp', value: 'Chat with our trade team', href: waLink(settings.whatsapp), external: true },
-      ].filter((r) => !!r)
+        settings.email && { label: 'Email', links: [{ value: settings.email, href: `mailto:${settings.email}` }] },
+        phones.length > 0 && { label: 'Phone', links: phones.map((p) => ({ value: p, href: telLink(p) })) },
+        settings.whatsapp && { label: 'WhatsApp', links: [{ value: content.contact.whatsappLabel || 'WhatsApp', href: waLink(settings.whatsapp) }], external: true },
+      ].filter((r): r is Reach => !!r)
     : [];
   const logo = <Logo style={general.logo} image={general.logoImage} name={general.brand} />;
 
@@ -47,9 +50,11 @@ export default function Footer({ content, settings, year, hidden }: { content: S
                 {reach.map((r) => (
                   <li key={r.label}>
                     <span>{r.label}</span>
-                    <a href={r.href} {...('external' in r ? { target: '_blank', rel: 'noopener' } : {})}>
-                      {r.value}
-                    </a>
+                    {r.links.map((l) => (
+                      <a key={l.href} href={l.href} {...(r.external ? { target: '_blank', rel: 'noopener' } : {})}>
+                        {l.value}
+                      </a>
+                    ))}
                   </li>
                 ))}
                 {footer.clockLabel && (

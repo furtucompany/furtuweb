@@ -16,7 +16,7 @@ export default function WhatsAppButton({ href, label }: { href: string; label: s
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
   return (
-    <a className={`wa${on ? ' is-on' : ''}`} href={href} target="_blank" rel="noopener" aria-label={`${label} (WhatsApp)`}>
+    <a className={`wa${on ? ' is-on' : ''}`} href={href} target="_blank" rel="noopener" aria-label={/whatsapp/i.test(label) ? label : `${label} (WhatsApp)`}>
       <WhatsAppIcon />
       <span>{label}</span>
     </a>

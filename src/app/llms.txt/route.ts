@@ -1,7 +1,7 @@
 import { connection } from 'next/server';
 import { getContent, getProducts, getSettings, getSiteContent } from '@/lib/data';
 import { isSectionOn } from '@/content/visibility';
-import { siteUrl } from '@/lib/utils';
+import { phoneList, siteUrl, waDisplay, waLink } from '@/lib/utils';
 
 // /llms.txt: a plain summary of the company for AI assistants and answer engines (llmstxt.org).
 // Built from the same content the admin edits, so it stays in step with the website.
@@ -22,7 +22,8 @@ export async function GET() {
     '',
     '## Contact',
     settings.email ? `- Email: ${settings.email}` : '',
-    settings.phone ? `- Phone: ${settings.phone}` : '',
+    phoneList(settings.phone).length ? `- Phone: ${phoneList(settings.phone).join(', ')}` : '',
+    settings.whatsapp ? `- WhatsApp: ${waDisplay(settings.whatsapp)} (${waLink(settings.whatsapp)})` : '',
     settings.address ? `- Address: ${line(settings.address)}` : '',
     `- Quote and sample requests: ${siteUrl('/contact')}`,
     '',
