@@ -38,7 +38,7 @@ export default function SmartLink({
 }
 
 /** Text with the line breaks an editor typed */
-/** a big headline: the admin's line breaks kept, and a closing full stop picked out in orange */
+/** a big headline: the admin's line breaks kept, and a closing full stop picked out in the light brand green */
 export function Display({ text }: { text: string }) {
   const lines = text.split('\n');
   return lines.map((line, i) => {

@@ -46,8 +46,10 @@ function Floor({ n }: { n: number }) {
       >
         <defs>
           <radialGradient id="story-pool">
-            <stop offset="0" stopColor="#f7901e" stopOpacity=".42" />
-            <stop offset="1" stopColor="#f7901e" stopOpacity="0" />
+            {/* warm brown light in the middle, fading out through a hint of the brand green */}
+            <stop offset="0" stopColor="#a0683d" stopOpacity=".5" />
+            <stop offset=".55" stopColor="#2f6b45" stopOpacity=".18" />
+            <stop offset="1" stopColor="#0c4a27" stopOpacity="0" />
           </radialGradient>
         </defs>
         <circle r="74" fill="url(#story-pool)" />
@@ -70,7 +72,7 @@ function Floor({ n }: { n: number }) {
   );
 }
 
-export default function BeanStory({ origins, labels }: { origins: Origin[]; labels: Labels }) {
+export default function BeanStory({ origins, labels, trade = '' }: { origins: Origin[]; labels: Labels; trade?: string }) {
   const n = origins.length;
   if (n < 2) return null;
   const range = (i: number) => `contain ${pct(i / n)} contain ${pct((i + 1) / n)}`;
@@ -85,7 +87,7 @@ export default function BeanStory({ origins, labels }: { origins: Origin[]; labe
         <div className="story__visual">
           <Floor n={n} />
           <div className="story__bean">
-            <CoffeeSack origins={origins.map((o) => o.name)} originLabel={labels.origin} />
+            <CoffeeSack origins={origins.map((o) => o.name)} originLabel={labels.origin} trade={trade} />
           </div>
         </div>
         <ol className="story__steps">

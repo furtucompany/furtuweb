@@ -1,5 +1,6 @@
 import './site.css';
 import Footer from '@/components/site/Footer';
+import Loader from '@/components/site/Loader';
 import SiteEffects from '@/components/site/SiteEffects';
 import SiteNav from '@/components/site/SiteNav';
 import { REVEAL_SCRIPT } from '@/components/site/reveal-script';
@@ -24,6 +25,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <>
       {/* hide scroll-fade content only when JavaScript is running */}
       <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      {/* the branded loading screen, first page of a visit only (see Loader.tsx) */}
+      <Loader />
       <SiteNav
         brand={site.general.brand}
         logo={{ style: site.general.logo, image: site.general.logoImage }}

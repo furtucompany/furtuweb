@@ -47,7 +47,18 @@ export function More({ ctx, k }: { ctx: Ctx; k: string }) {
 
 // On its own page a section's heading is the page's <h1>; on the home page it is an <h2>
 // with a link to that page.
-export function Head({ ctx, k, label, heading, intro }: { ctx: Ctx; k: string; label?: string; heading: string; intro?: string }) {
+/** the name a line of products is traded under (the coffee's): a small, quiet line, never a heading */
+export function TradeName({ label, name, className = 'trade' }: { label?: string; name?: string; className?: string }) {
+  if (!name) return null;
+  return (
+    <p className={className}>
+      {label && <span className="trade__label">{label}</span>}
+      <span>{name}</span>
+    </p>
+  );
+}
+
+export function Head({ ctx, k, label, heading, intro, trade }: { ctx: Ctx; k: string; label?: string; heading: string; intro?: string; trade?: React.ReactNode }) {
   const isMain = ctx.mode === 'page' && ctx.main === k;
   const H = isMain ? 'h1' : 'h2';
   return (
@@ -58,6 +69,7 @@ export function Head({ ctx, k, label, heading, intro }: { ctx: Ctx; k: string; l
         <Display text={heading} />
       </H>
       {intro && <p className="intro">{intro}</p>}
+      {trade}
       <More ctx={ctx} k={k} />
     </header>
   );

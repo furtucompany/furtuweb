@@ -1,12 +1,12 @@
 import Link from 'next/link';
 import type { SiteContent } from '@/content/defaults';
-import Logo, { BEAN } from '../Logo';
+import Logo, { BEAN, BEAN_LEFT, BEAN_RIGHT } from '../Logo';
 import SmartLink, { Display } from './SmartLink';
 
 // The 404 page, shared by the site's own not-found page and the app-wide one.
 // Wording is edited in the admin: Website content → Page not found. The quick links follow the top menu.
 
-// The logo's bean as the 0 of "404", with two orbits that swing slowly.
+// The logo's two-colour bean as the 0 of "404", with two orbits (in the text colour, set in site.css) that swing slowly.
 // Each orbit's front half is cut through the bean (mask) and its back half is hidden behind it.
 // The bean is drawn at 78% of its 100-unit grid, so its outline is the ellipse 23.4 × 31.2 leaning 24°.
 const RINGS = [-14, 30];
@@ -29,7 +29,12 @@ function OrbitingEmblem() {
           <ellipse rx="23.4" ry="31.2" transform="rotate(24)" fill="#000" />
         </mask>
       </defs>
-      <rect {...box} fill="currentColor" mask="url(#lost-bean)" />
+      <g mask="url(#lost-bean)">
+        <g transform="scale(0.78)">
+          <path d={BEAN_LEFT} style={{ fill: 'var(--ink, #f2eee6)' }} />
+          <path d={BEAN_RIGHT} style={{ fill: 'var(--logo-right, #a0683d)' }} />
+        </g>
+      </g>
       <g mask="url(#lost-behind)" fill="none" stroke="currentColor" strokeWidth="1.6">
         {RINGS.map((r, i) => (
           <g key={r} className={`lost__orb lost__orb--${i + 1}`}>

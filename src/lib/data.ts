@@ -31,7 +31,7 @@ export type Lists = { origins: Origin[]; teaExport: TeaGrade[]; teaImport: TeaGr
 
 /** Contact details and social links (admin → Settings). Missing keys fall back to these. */
 export const DEFAULT_SETTINGS = {
-  email: 'furtuu@gmail.com',
+  email: 'furtuexport@gmail.com',
   phone: '+251 910 033 485',
   whatsapp: '',
   address: 'Melka Nono, Shagar City, Oromia, Ethiopia',

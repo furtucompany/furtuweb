@@ -39,7 +39,7 @@ export default async function HomePage() {
     <PageTransition>
       <main id="top">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ld) }} />
-        <Hero content={c.hero} hidden={hidden} />
+        <Hero content={c.hero} hidden={hidden} trade={c.coffee.tradeName} />
 
         {c.announcement.visible && c.announcement.text && (
           <aside className="ribbon" aria-label="Announcement">

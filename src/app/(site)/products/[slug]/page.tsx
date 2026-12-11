@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import PageTransition, { ProductPhoto } from '@/components/site/PageTransition';
 import QuoteForm from '@/components/site/QuoteForm';
+import { TradeName } from '@/components/site/sections/shared';
 import { PAGES, pageName } from '@/content/pages';
 import { enquiryUseFor } from '@/content/links';
 import { getProduct, getProducts, getSiteContent } from '@/lib/data';
@@ -111,6 +112,10 @@ async function ProductContent({ slug }: { slug: string }) {
             </p>
             <h1>{p.name}</h1>
             <p className="pdp__sum">{p.summary}</p>
+            {/* coffee is exported under its trade name: one quiet line */}
+            {p.direction === 'export' && /coffee/i.test(p.category) && (
+              <TradeName label={site.coffee.tradeLabel} name={site.coffee.tradeName} className="trade trade--pdp" />
+            )}
             {p.description && (
               <div className="pdp__desc">
                 {p.description.split(/\n{2,}/).map((para, i) => (

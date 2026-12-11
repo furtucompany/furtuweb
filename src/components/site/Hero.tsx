@@ -6,7 +6,7 @@ import type { SiteContent } from '@/content/defaults';
 import CoffeeSack from './CoffeeSack';
 import SmartLink, { Display } from './SmartLink';
 
-export default function Hero({ content, hidden }: { content: SiteContent['hero']; hidden: string[] }) {
+export default function Hero({ content, hidden, trade = '' }: { content: SiteContent['hero']; hidden: string[]; trade?: string }) {
   const slides = content.slides.filter((s) => s.image);
   const details = content.details.filter((d) => d.title || d.text);
   const [index, setIndex] = useState(0);
@@ -70,7 +70,7 @@ export default function Hero({ content, hidden }: { content: SiteContent['hero']
       <section className={`hero${paused ? ' is-paused' : ''}`} ref={ref} aria-roledescription="carousel" aria-label={content.kicker || 'Highlights'}>
         <div className="hero__slides">
           {slides.map((s, i) => (i === 0 || i === current || later) && (
-            <Image key={i} className={`slide${i === current ? ' is-active' : ''}`} src={s.image} alt={s.alt} fill sizes="100vw" preload={i === 0} quality={75} />
+            <Image key={i} className={`slide${i === current ? ' is-active' : ''}`} src={s.image} alt={s.alt} fill sizes="100vw" preload={i === 0} fetchPriority={i === 0 ? 'high' : undefined} quality={75} />
           ))}
         </div>
         <div className="hero__shade" />
@@ -80,7 +80,7 @@ export default function Hero({ content, hidden }: { content: SiteContent['hero']
           </div>
         )}
         <div className="hero__sack">
-          <CoffeeSack variant="hero" />
+          <CoffeeSack variant="hero" trade={trade} />
         </div>
         {details.length > 0 && (
           <div className="hero__details">

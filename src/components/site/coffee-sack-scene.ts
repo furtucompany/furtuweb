@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { BEAN, WORD } from '@/components/Logo';
+import { BEAN_LEFT, BEAN_RIGHT, WORD } from '@/components/Logo';
 
 // A filled 60 kg jute export sack with the Furtu logo stencilled on the front, drawn live with
 // three.js. Everything is generated here, nothing is downloaded: the sack is a grid bent into a
@@ -364,7 +364,9 @@ function juteBase(): HTMLCanvasElement {
   return cv;
 }
 
-const NAVY = '#12224a', ORANGE = '#e5781a', CREAM = '#f6f0e4';
+// the brand colours as printed on jute (a light surface, so the logo's light-background version):
+// the bean's plain half and the wordmark in brand green, the F-cut half in brand brown
+const GREEN = '#0c4a27', BROWN = '#7b4a2a', CREAM = '#f6f0e4';
 
 /** the Furtu lockup (bean beside the word, as in Logo.tsx, viewBox -86 -1.5 267 62), `w` wide, centred on (0, y) */
 function lockup(p: CanvasRenderingContext2D, y: number, w: number) {
@@ -376,10 +378,12 @@ function lockup(p: CanvasRenderingContext2D, y: number, w: number) {
   p.save();
   p.translate(-60, 29.5);
   p.scale(0.8, 0.8);
-  p.fillStyle = ORANGE;
-  p.fill(new Path2D(BEAN), 'evenodd');
+  p.fillStyle = GREEN;
+  p.fill(new Path2D(BEAN_LEFT));
+  p.fillStyle = BROWN;
+  p.fill(new Path2D(BEAN_RIGHT));
   p.restore();
-  p.strokeStyle = NAVY;
+  p.strokeStyle = GREEN;
   p.lineWidth = 10;
   p.lineCap = 'butt';
   p.lineJoin = 'miter';
@@ -388,10 +392,11 @@ function lockup(p: CanvasRenderingContext2D, y: number, w: number) {
 }
 
 /** the sack's print, laid out top to bottom in texture pixels (y = 0 is the sewn top). The print
-    is the brand's: the lockup, a woven navy band reading ETHIOPIA edged with a tibeb-style row of
-    diamonds (the woven borders of Ethiopian cloth), and a label for the origin that changes as you
-    scroll through the origins. Few words, set large, so it reads at the size it is shown. */
-function printedCloth(base: HTMLCanvasElement, origin: string, originLabel: string, height = H): HTMLCanvasElement {
+    is the brand's: the lockup, a woven dark green band reading ETHIOPIA edged with a tibeb-style
+    row of brown and cream diamonds (the woven borders of Ethiopian cloth), a label for the origin
+    that changes as you scroll through the origins, and the coffee trade name in a smaller line at
+    the foot. Few words, set large, so it reads at the size it is shown. */
+function printedCloth(base: HTMLCanvasElement, origin: string, originLabel: string, height = H, trade = ''): HTMLCanvasElement {
   const W = base.width, Hh = base.height;
   const cv = document.createElement('canvas');
   cv.width = W;
@@ -408,7 +413,7 @@ function printedCloth(base: HTMLCanvasElement, origin: string, originLabel: stri
     const n = 86, step = W / n;
     for (let k = 0; k < n; k++) {
       const x = k * step + step / 2;
-      p.fillStyle = k % 2 ? NAVY : ORANGE;
+      p.fillStyle = k % 2 ? BROWN : CREAM;
       p.beginPath();
       p.moveTo(x, yc - 8);
       p.lineTo(x + 9, yc);
@@ -419,7 +424,7 @@ function printedCloth(base: HTMLCanvasElement, origin: string, originLabel: stri
     }
   };
   diamonds(424);
-  p.fillStyle = NAVY;
+  p.fillStyle = GREEN;
   p.fillRect(0, 440, W, 86);
   diamonds(542);
 
@@ -451,12 +456,14 @@ function printedCloth(base: HTMLCanvasElement, origin: string, originLabel: stri
     lockup(p, 330, 470);
     text('ETHIOPIA', 485, 54, 20, CREAM);
     if (origin) {
-      text((originLabel || 'Origin').toUpperCase(), 604, 28, 9, '#a9530b'); // a deeper orange, to read on jute
-      text(origin.toUpperCase(), 668, 92, 6, NAVY, 520);
-      p.fillStyle = NAVY;
+      text((originLabel || 'Origin').toUpperCase(), 604, 28, 9, '#6b3f22'); // a deeper brown, to read on jute
+      text(origin.toUpperCase(), 668, 92, 6, GREEN, 520);
+      p.fillStyle = GREEN;
       p.fillRect(-170, 726, 340, 4);
     }
-    text('GREEN COFFEE  ·  NET 60 KG', origin ? 770 : 640, 28, 6, NAVY);
+    text('GREEN COFFEE  ·  NET 60 KG', origin ? 770 : 640, 28, 6, GREEN);
+    // the trade name the coffee is sold under: smaller than the lockup, in brown
+    if (trade) text(trade.toUpperCase(), origin ? 814 : 684, 21, 8, '#6b3f22', 520);
   });
   // back (u = 0 and 1 are the same place, so draw it at both edges)
   for (const cx of [0, W])
@@ -470,7 +477,7 @@ function printedCloth(base: HTMLCanvasElement, origin: string, originLabel: stri
   p.globalCompositeOperation = 'destination-out';
   for (let i = 0; i < 16000; i++) {
     p.fillStyle = `rgba(0,0,0,${0.15 + r() * 0.35})`;
-    p.fillRect(r() * W, 260 + r() * 540, 1 + r() * 2, 1 + r() * 2);
+    p.fillRect(r() * W, 260 + r() * 580, 1 + r() * 2, 1 + r() * 2);
   }
   g.globalAlpha = 0.95;
   g.drawImage(ink, 0, 0);
@@ -527,6 +534,8 @@ export type SackOptions = {
   variant: 'story' | 'hero';
   origins?: string[];
   originLabel?: string;
+  /** the coffee trade name, printed small under the net weight on the front */
+  trade?: string;
 };
 
 /** builds the sack in `el` and returns a function that takes it all down again */
@@ -598,7 +607,7 @@ export function mountSack(el: HTMLElement, opts: SackOptions): () => void {
   const rim = new THREE.DirectionalLight(0xcfdcff, 1.1);
   rim.position.set(2.6, 1.6, -2.4);
   scene.add(rim);
-  const pool = new THREE.PointLight(0xf7901e, hero ? 0.4 : 0.7, 2.4, 1.6); // a hint of the orange pool on the floor
+  const pool = new THREE.PointLight(0xc8935f, hero ? 0.45 : 0.8, 2.4, 1.6); // a hint of the warm brown pool on the floor
   pool.position.set(0, 0.05, 0.9);
   scene.add(pool);
 
@@ -609,7 +618,7 @@ export function mountSack(el: HTMLElement, opts: SackOptions): () => void {
   const maps: (THREE.CanvasTexture | undefined)[] = [];
   const mapFor = (i: number) => {
     if (!maps[i]) {
-      const t = new THREE.CanvasTexture(printedCloth(base, names[i], opts.originLabel ?? '', height));
+      const t = new THREE.CanvasTexture(printedCloth(base, names[i], opts.originLabel ?? '', height, opts.trade ?? ''));
       t.colorSpace = THREE.SRGBColorSpace;
       t.anisotropy = anisotropy;
       maps[i] = t;
