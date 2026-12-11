@@ -26,3 +26,11 @@ export function telLink(phone: string) {
 export function jsonLd(data: unknown) {
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
+
+/** Shortens text for a meta description (search results show about 155–160 characters), at a word break */
+export function clipText(text: string, max = 158) {
+  const t = text.replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  return `${cut.slice(0, Math.max(cut.lastIndexOf(' '), max - 30)).replace(/[\s,;:.\-–—]+$/, '')}…`;
+}

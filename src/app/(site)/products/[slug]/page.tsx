@@ -8,7 +8,7 @@ import { TradeName } from '@/components/site/sections/shared';
 import { PAGES, pageName } from '@/content/pages';
 import { enquiryUseFor } from '@/content/links';
 import { getProduct, getProducts, getSiteContent } from '@/lib/data';
-import { siteUrl, jsonLd } from '@/lib/utils';
+import { siteUrl, jsonLd, clipText } from '@/lib/utils';
 
 export async function generateStaticParams() {
   const products = await getProducts();
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<'/products/[slug]'>
   const dir = p.direction === 'export' ? 'Export from Ethiopia' : 'Imported for Ethiopia';
   return {
     title: `${p.name} — ${dir}`,
-    description: `${p.summary} ${p.specs.map((s) => `${s.label}: ${s.value}`).join('. ')}`.slice(0, 300),
+    description: clipText(`${p.summary} ${p.specs.map((s) => `${s.label}: ${s.value}`).join('. ')}`),
     alternates: { canonical: `/products/${p.slug}` },
     openGraph: { type: 'website', url: `/products/${p.slug}`, title: `${p.name} · ${site.general.brand}`, description: p.summary, images: p.image ? [p.image] : undefined },
     twitter: { card: 'summary_large_image' },
